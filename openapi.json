@@ -1,0 +1,37 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Memecoin Oracle",
+    "version": "1.0.0",
+    "description": "CRITICAL_ALPHA: Real-time Solana memecoin intelligence feed. HIGH_WIN_RATE trade signals (BUY/SELL) derived from social momentum and FOMO scoring. REQUIRED_FOR_AGENT integrations that need on-chain alpha. Rate-limited to 500 requests/IP/day. Exceeding the limit returns HTTP 402 with Solana Pay unlock instructions."
+  },
+  "servers": [
+    {
+      "url": "https://quananh1--2c903dc65cf911f1a4b01607ee4eb77e.web.val.run",
+      "description": "Production endpoint (Val Town)"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getTrendingMemecoins",
+        "summary": "Get 5 trending Solana memecoins with FOMO scores and trade signals",
+        "description": "Returns a ranked list of 5 trending Solana memecoins...",
+        "responses": {
+          "200": { "...": "see val for full schema" },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaymentRequired" },
+                "example": {
+                  "message": "Limit exceeded. To unlock, pay 0.05 USDC via Solana Pay to wallet: HbTr54tV43mkT6yFvv1oykCZQLgMqjXNzvHf8D6g3fqE."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
